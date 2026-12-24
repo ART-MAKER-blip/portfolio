@@ -282,11 +282,12 @@ main {
 
 /* Featured project: preview image + copy, a particle frame hugs the image */
 .project {
-  display: flex;
+  display: grid;
   align-items: center;
 }
 
 .project-inner {
+  grid-area: 1 / 1; /* slides are stacked and shown in turn */
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -483,7 +484,14 @@ main {
 }
 
 @media (max-width: 640px) {
+  .project {
+    align-content: center;
+  }
+
+  /* same height for every slide, filled from the top, so the images line up with the frame */
   .project-inner {
+    align-self: stretch;
+    align-content: start;
     grid-template-columns: 1fr;
     gap: 22px;
     padding: 0;

@@ -18,7 +18,7 @@ import { buildWorks, setupWavyFrames } from './sections/works';
 import { setupContact } from './sections/contact';
 import { setupLocationLabels } from './sections/location';
 import { setupLaptop } from './sections/laptop';
-import { setupProject } from './sections/project';
+import { buildProjects, setupProject } from './sections/project';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -96,6 +96,7 @@ async function init() {
   system.setShapes(shapes);
 
   // --- Sections & scroll ---
+  buildProjects();
   buildWorks();
   const globe = setupGlobe(system, SPHERE_RADIUS, config.globeSpin);
   const contact = setupContact(system, 'frame');

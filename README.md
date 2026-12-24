@@ -28,7 +28,7 @@ Deploys to Vercel with `npx vercel deploy --prod` (settings in `vercel.json`).
 | 4. About me | Drifting ribbons | Front-end, Python/Java/Go, 2D & 3D data annotation, Bash, cloud |
 | 5. Education | 3D graduation cap | BSIT (Digital Arts); NC III in Digital Arts (TESDA) |
 | 6. Skills | 3D network | Front-end, programming, Bash & cloud, data annotation, digital arts |
-| 7. Featured project | Particle frame around the preview | The Course of Empire (links to the live site) |
+| 7. Featured projects | Particle frame around the preview | Seven projects, one slide each (`featured` in `src/sections/data.ts`) |
 | 8. Areas of work | Faint wisp + card strip | Five particle-art cards |
 | 9. Contact | Frame around the email | artmalong123@gmail.com |
 
@@ -38,6 +38,10 @@ Deploys to Vercel with `npx vercel deploy --prod` (settings in `vercel.json`).
 - **Interactive laptop:** `src/sections/laptop.ts` drives typing progress and key presses; the shader hides untyped code, makes the newest characters glow and pushes pressed keys down (per-point `aReveal` / `aKey` data from `laptopCode`).
 - Other shapes (sphere, ribbons, wisp, frame, image sampler for the map) are in `src/particles/shapes.ts`.
 - Visual tuning (point count, size, noise, mouse repulsion) is in `src/particles/config.ts`.
+
+## Featured projects
+
+Each entry of `featured` in `src/sections/data.ts` becomes a slide; the timeline makes room for however many there are. Previews are 1200×630 WebP files in `public/projects/`. The D'oro Inventory and My Manager previews are particle drawings, written as `project-*.svg` by `scripts/work-art.mjs`; the others are screenshots with sample data.
 
 ## Still to swap
 

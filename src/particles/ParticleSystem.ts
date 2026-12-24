@@ -234,11 +234,11 @@ export class ParticleSystem {
     const n = this.shapes.length;
 
     if (n) {
-      // ease toward the scroll position, but never faster than ~1 shape per 1.1 s
+      // ease toward the scroll position, but never faster than ~1 shape per 2 s
       const target = this.state.progress;
       const diff = target - this.shownProgress;
-      const step = diff * (1 - Math.exp(-dt * (reducedMotion ? 20 : 2.4)));
-      const maxStep = dt * (reducedMotion ? 20 : 0.9);
+      const step = diff * (1 - Math.exp(-dt * (reducedMotion ? 20 : 1.5)));
+      const maxStep = dt * (reducedMotion ? 20 : 0.5);
       this.shownProgress += THREE.MathUtils.clamp(step, -maxStep, maxStep);
       if (Math.abs(target - this.shownProgress) < 1e-4) this.shownProgress = target;
       const p = THREE.MathUtils.clamp(this.shownProgress, 0, n - 1);

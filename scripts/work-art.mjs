@@ -5,6 +5,7 @@
 //   node scripts/work-art.mjs <outDir>      → writes work-1.svg … work-5.svg
 //   then rasterise each to public/works/work-N.webp:
 //   rsvg-convert -w 800 -h 600 work-N.svg -o work-N.png && magick work-N.png -quality 82 work-N.webp
+// Also writes the 1200x630 previews of the two Android apps (project-*.svg) for public/projects/.
 import { writeFileSync, mkdirSync } from 'node:fs';
 
 const outDir = process.argv[2] || 'work-art';
@@ -43,7 +44,7 @@ const cylinderY = (c, r, h, n, w = 0.7) => { for (let i = 0; i < n; i++) { const
 const bezier = (p0, p1, p2, p3, n, j = 0.005, w = 1) => { for (let i = 0; i < n; i++) { const t = rand(), m = 1 - t; P(add(add(mul(p0, m * m * m), mul(p1, 3 * m * m * t)), add(add(mul(p2, 3 * m * t * t), mul(p3, t * t * t)), J(j))), w); } };
 
 // ---------- render ----------
-function render(name, { yaw = -0.5, pitch = 0.32, dist = 6, zoom = 1, cy = 0 } = {}) {
+function render(name, { yaw = -0.5, pitch = 0.32, dist = 6, zoom = 1, cy = 0, W = 800, H = 600 } = {}) {
   const cY = Math.cos(yaw), sY = Math.sin(yaw), cP = Math.cos(pitch), sP = Math.sin(pitch);
   const f = 560 * zoom;
   let out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${BG}"/><g fill="${INK}">`;
@@ -187,5 +188,52 @@ function render(name, { yaw = -0.5, pitch = 0.32, dist = 6, zoom = 1, cy = 0 } =
     line(tip, [x + 0.12, tip[1] + d, 0.3], 90, 0.008, 1.1);
   }
   render('work-5', { yaw: -0.35, pitch: 0.18, zoom: 1.0, dist: 6.2, cy: 0.3 });
+}
+// Featured projects: the two Android apps, each drawn on a tablet.
+const tablet = () => {
+  box([0, 0, -0.08], [4.4, 2.8, 0.14], 5200, 2600);
+  rectEdges([-2.05, -1.25, 0], [4.1, 0, 0], [0, 2.5, 0], 2600, 0.005, 0.9);
+};
+
+// D'oro Inventory: navigation rail, stock bars, and a forecast that runs down to the reorder line
+{
+  tablet();
+  for (let k = 0; k < 5; k++) disc([-1.82, 0.95 - k * 0.45, 0.01], 0.08, 170, 'z', k === 3 ? 1.3 : 0.6);
+  line([-1.6, -1.25, 0.01], [-1.6, 1.25, 0.01], 500, 0.004, 0.7);
+  [0.9, 0.62, 0.28, 0.75, 0.45].forEach((v, k) => {
+    const y = 0.85 - k * 0.46;
+    plane([-1.4, y + 0.1, 0.01], [0.6, 0, 0], [0, 0.06, 0], 130, 0.9); // item name
+    rectEdges([-1.4, y - 0.06, 0.01], [1.3, 0, 0], [0, 0.1, 0], 260, 0.003, 0.7);
+    plane([-1.4, y - 0.06, 0.01], [1.3 * v, 0, 0], [0, 0.1, 0], 620 * v, 1.2); // stock level
+  });
+  rectEdges([0.15, -1.05, 0.01], [1.75, 0, 0], [0, 2.1, 0], 1100, 0.004, 0.8);
+  const stock = [0.8, 0.62, 0.5, 0.28, 0.12];
+  stock.slice(1).forEach((y, k) => line([0.3 + k * 0.22, stock[k], 0.05], [0.52 + k * 0.22, y, 0.05], 260, 0.007, 1.3));
+  for (let k = 0; k < 6; k++) line([1.2 + k * 0.1, 0.12 - k * 0.14, 0.05], [1.25 + k * 0.1, 0.05 - k * 0.14, 0.05], 70, 0.006, 1.2); // predicted
+  for (let k = 0; k < 13; k++) line([0.28 + k * 0.12, -0.55, 0.03], [0.34 + k * 0.12, -0.55, 0.03], 40, 0.004, 1); // minimum
+  circle([1.68, -0.55, 0.06], 0.1, 320, 'z', 0.005, 1.3);
+  render('project-doro-inventory', { yaw: -0.36, pitch: 0.2, dist: 7, W: 1200, H: 630 });
+}
+
+// My Manager: a week timetable with class blocks, the current-time line and a reminder bell
+{
+  tablet();
+  const x0 = -1.75, y0 = -1.1, cw = 0.6, top = 0.8;
+  for (let d = 0; d <= 6; d++) line([x0 + d * cw, y0, 0.01], [x0 + d * cw, top, 0.01], 260, 0.003, 0.6);
+  for (let d = 0; d < 6; d++) plane([x0 + d * cw + 0.15, 0.92, 0.01], [0.3, 0, 0], [0, 0.08, 0], 110, 1);
+  for (let h = 0; h <= 5; h++) line([x0, y0 + h * 0.38, 0.01], [x0 + 6 * cw, y0 + h * 0.38, 0.01], 260, 0.003, 0.4);
+  for (const [d, y, h] of [[0, 1.2, 0.55], [0, 0.2, 0.5], [1, 0.75, 0.7], [2, 1.35, 0.4], [2, 0.3, 0.7], [3, 0.95, 0.6], [4, 0.1, 0.55], [4, 1.1, 0.65], [5, 0.6, 0.8]]) {
+    const o = [x0 + d * cw + 0.05, y0 + y, 0.05];
+    plane(o, [cw - 0.1, 0, 0], [0, h, 0], Math.round(h * 900), 0.85);
+    rectEdges(o, [cw - 0.1, 0, 0], [0, h, 0], 420, 0.004, 1.2);
+  }
+  line([x0 - 0.1, -0.05, 0.12], [x0 + 6 * cw, -0.05, 0.12], 700, 0.004, 1.4); // now
+  disc([x0 - 0.1, -0.05, 0.12], 0.06, 160, 'z', 1.4);
+  const b = [2.05, 1.1, 0.55]; // bell
+  bezier(add(b, [-0.34, -0.25, 0]), add(b, [-0.16, 0, 0]), add(b, [-0.3, 0.45, 0]), add(b, [0, 0.45, 0]), 420, 0.008, 1.3);
+  bezier(add(b, [0.34, -0.25, 0]), add(b, [0.16, 0, 0]), add(b, [0.3, 0.45, 0]), add(b, [0, 0.45, 0]), 420, 0.008, 1.3);
+  line(add(b, [-0.36, -0.25, 0]), add(b, [0.36, -0.25, 0]), 340, 0.008, 1.3);
+  disc(add(b, [0, -0.35, 0]), 0.08, 180, 'z', 1.3);
+  render('project-my-manager', { yaw: -0.36, pitch: 0.2, dist: 7, W: 1200, H: 630 });
 }
 console.log('wrote', outDir);

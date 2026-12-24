@@ -89,32 +89,42 @@ export function buildTimeline(system: ParticleSystem, reduced: boolean) {
   tl.addLabel('skills', 10.6);
   hide($('.skills'), 11.3);
 
-  // 7. Featured project: preview image with a particle frame around it
+  // 7. Featured projects: a particle frame stays put while the slides change inside it
   morph(SHAPE.project, 11.45);
   show($('.project'), 12.05);
   tl.addLabel('project', 12.7);
-  hide($('.project'), 13.45);
+  const slides = gsap.utils.toArray<HTMLElement>('.project-inner');
+  const SLIDE = 1.2; // timeline units per extra slide
+  slides.slice(1).forEach((slide, i) => {
+    const at = 13.1 + i * SLIDE;
+    hide(slides[i], at, 0.25);
+    show(slide, at + 0.25, 0.3);
+    tl.addLabel(`project${i + 2}`, at + 0.85);
+  });
+  // everything after the slides starts later by the time they take
+  const x = (slides.length - 1) * SLIDE;
+  hide($('.project'), 13.45 + x);
 
   // 8. Areas of work: horizontal strip moves with scroll
-  morph(SHAPE.wisp, 13.55, 0.8);
-  tl.fromTo($('.works'), { autoAlpha: 0, y: reduced ? 0 : 80 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 13.8);
+  morph(SHAPE.wisp, 13.55 + x, 0.8);
+  tl.fromTo($('.works'), { autoAlpha: 0, y: reduced ? 0 : 80 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 13.8 + x);
   tl.fromTo(
     strip,
     { x: () => (reduced ? 0 : window.innerWidth * 0.25) },
     { x: () => -(strip.scrollWidth - window.innerWidth), duration: 3.0, ease: 'none' },
-    13.8,
+    13.8 + x,
   );
-  tl.addLabel('works', 15.3);
-  hide($('.works'), 16.8, 0.35);
+  tl.addLabel('works', 15.3 + x);
+  hide($('.works'), 16.8 + x, 0.35);
 
   // 9. Outro
-  show($('.more'), 17.1, 0.3);
-  tl.addLabel('more', 17.45);
-  hide($('.more'), 17.7, 0.3);
-  morph(SHAPE.frame, 17.8, 1.1);
-  show($('.contact'), 18.5, 0.4);
-  tl.addLabel('contact', 19.15);
-  tl.to({}, { duration: 0.3 }, 19.15); // hold at the end
+  show($('.more'), 17.1 + x, 0.3);
+  tl.addLabel('more', 17.45 + x);
+  hide($('.more'), 17.7 + x, 0.3);
+  morph(SHAPE.frame, 17.8 + x, 1.1);
+  show($('.contact'), 18.5 + x, 0.4);
+  tl.addLabel('contact', 19.15 + x);
+  tl.to({}, { duration: 0.3 }, 19.15 + x); // hold at the end
 
   tl.addLabel('hero', 0);
 

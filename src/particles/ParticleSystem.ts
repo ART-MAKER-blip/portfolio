@@ -41,6 +41,8 @@ export class ParticleSystem {
    * so fast scrolling moves the page quickly while the particles still morph slowly.
    */
   private shownProgress = 0;
+  /** A direct morph between two shapes that aren't neighbours (menu jumps). */
+  private jump: { from: number; to: number; t: number } | null = null;
 
   /** Interactive hero laptop: how much code is typed (0…~1.2) and each key's press amount. */
   readonly laptop = { typed: 1.2, keys: new Array<number>(65).fill(0) };
@@ -49,6 +51,7 @@ export class ParticleSystem {
   private shapes: ShapeDef[] = [];
   private attrs: THREE.BufferAttribute[] = [];
   private boundIndex = -1;
+  private boundTo = -1;
   private lastTime = 0;
   private raf = 0;
   private running = false;
@@ -210,12 +213,19 @@ export class ParticleSystem {
     cancelAnimationFrame(this.raf);
   }
 
-  private bind(index: number) {
-    if (index === this.boundIndex || !this.attrs.length) return;
-    const to = Math.min(index + 1, this.attrs.length - 1);
+  /** Morph straight from the shape on screen to `index`, skipping the ones in between. */
+  jumpTo(index: number) {
+    const from = this.jump ? (this.jump.t > 0.5 ? this.jump.to : this.jump.from) : Math.round(this.shownProgress);
+    this.jump = from === index ? null : { from, to: index, t: 0 };
+    this.shownProgress = index;
+  }
+
+  private bind(index: number, to = Math.min(index + 1, this.attrs.length - 1)) {
+    if ((index === this.boundIndex && to === this.boundTo) || !this.attrs.length) return;
     this.geometry.setAttribute('aFrom', this.attrs[index]);
     this.geometry.setAttribute('aTo', this.attrs[to]);
     this.boundIndex = index;
+    this.boundTo = to;
   }
 
   private onPointer = (e: PointerEvent) => {
@@ -242,11 +252,21 @@ export class ParticleSystem {
       this.shownProgress += THREE.MathUtils.clamp(step, -maxStep, maxStep);
       if (Math.abs(target - this.shownProgress) < 1e-4) this.shownProgress = target;
       const p = THREE.MathUtils.clamp(this.shownProgress, 0, n - 1);
-      const idx = Math.min(Math.floor(p), Math.max(n - 2, 0));
-      this.bind(idx);
+      let idx = Math.min(Math.floor(p), Math.max(n - 2, 0));
+      let toIdx = Math.min(idx + 1, n - 1);
+      let local = n > 1 ? p - idx : 0;
+      if (this.jump) {
+        const j = this.jump;
+        j.t = Math.min(1, j.t + dt / (reducedMotion ? 0.1 : 1.6));
+        idx = j.from;
+        toIdx = j.to;
+        local = j.t;
+        if (j.t === 1) this.jump = null;
+      }
+      this.bind(idx, toIdx);
       const from = this.shapes[idx];
-      const to = this.shapes[Math.min(idx + 1, n - 1)];
-      u.uLocal.value = n > 1 ? p - idx : 0;
+      const to = this.shapes[toIdx];
+      u.uLocal.value = local;
       u.uRotFrom.value = from.rotation?.(time) ?? 0;
       u.uRotTo.value = to.rotation?.(time) ?? 0;
       u.uDriftFrom.value = from.drift ?? 0;
@@ -258,7 +278,7 @@ export class ParticleSystem {
       u.uTiltFrom.value = from.tilt ?? 1;
       u.uTiltTo.value = to.tilt ?? 1;
       // the laptop is shape 0: fully interactive while it's shown, fading out as it morphs away
-      u.uHero.value = idx === 0 ? 1 - u.uLocal.value : 0;
+      u.uHero.value = idx === 0 ? 1 - local : toIdx === 0 ? local : 0;
     }
     u.uIntro.value = this.state.intro;
     u.uTyped.value = this.laptop.typed;

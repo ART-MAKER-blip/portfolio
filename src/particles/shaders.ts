@@ -79,7 +79,7 @@ uniform float uMouseStrength;
 
 uniform float uRotFrom;      // per-shape Y rotation (e.g. spinning globe)
 uniform float uRotTo;
-uniform float uDriftFrom;    // per-shape wave drift (ribbons / wisp)
+uniform float uDriftFrom;    // per-shape wave drift (ribbons)
 uniform float uDriftTo;
 uniform float uAlphaFrom;    // per-shape alpha multiplier
 uniform float uAlphaTo;

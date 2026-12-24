@@ -8,13 +8,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { config, reducedMotion, isMobile } from './particles/config';
 import { ParticleSystem, type ShapeDef } from './particles/ParticleSystem';
-import { loadImage, sampleImage, sphere, ribbons, wisp, frame, zoomMap } from './particles/shapes';
+import { loadImage, sampleImage, sphere, ribbons, frame, zoomMap } from './particles/shapes';
 import { sampleSdf, capModel, network3d, laptopCode } from './particles/models';
 import { buildTimeline } from './scroll/timeline';
 import { setupSmoothScroll } from './scroll/smooth';
 import { hideHeroForIntro, revealHero, splitHeroName } from './sections/hero';
 import { setupGlobe } from './sections/globe';
-import { buildWorks, setupWavyFrames } from './sections/works';
+import { setupNav } from './sections/nav';
 import { setupContact } from './sections/contact';
 import { setupLocationLabels } from './sections/location';
 import { setupLaptop } from './sections/laptop';
@@ -83,21 +83,19 @@ async function init() {
 
   const shapes: ShapeDef[] = [
     { name: 'portrait', positions: face, rotation: (t) => Math.sin(t * 0.22) * 0.22, offset: [1.9 * SIDE, 0.6 * LIFT - 0.2 * SIDE, 0] }, // right of the name (lifted above it on phones)
+    { name: 'project', positions: frame(n, 4, 2.2), tilt: 0 }, // refitted around the preview image on resize
     { name: 'globe', positions: sphere(n, SPHERE_RADIUS), rotation: (t) => t * config.globeSpin },
     { name: 'map', positions: map, tilt: 0.7 },
     { name: 'cdo', positions: cdo, tilt: 0.5 },
     { name: 'ribbons', positions: ribbons(n), drift: 1, tilt: 0.4 },
-    { name: 'cap', positions: cap, rotation: (t) => t * 0.14, offset: [-2.5 * SIDE, 0.1, 0] },
     { name: 'network', positions: network, rotation: (t) => t * 0.07, offset: [2.0 * SIDE, 2.4 * LIFT, 0] },
-    { name: 'project', positions: frame(n, 4, 2.2), tilt: 0 }, // refitted around the preview image on resize
-    { name: 'wisp', positions: wisp(n), drift: 0.8, alpha: 0.3, tilt: 0 },
+    { name: 'cap', positions: cap, rotation: (t) => t * 0.14, offset: [-2.5 * SIDE, 0.1, 0] },
     { name: 'frame', positions: frame(n, 5, 1.6), tilt: 0 },
   ];
   system.setShapes(shapes);
 
   // --- Sections & scroll ---
   buildProjects();
-  buildWorks();
   const globe = setupGlobe(system, SPHERE_RADIUS, config.globeSpin);
   const contact = setupContact(system, 'frame');
   setupLaptop(system, reducedMotion);
@@ -111,7 +109,7 @@ async function init() {
   const lenis = setupSmoothScroll(reducedMotion);
   lenis?.stop();
   const { tl, st, scrollFor } = buildTimeline(system, reducedMotion);
-  setupWavyFrames(system, () => st.getVelocity(), reducedMotion);
+  setupNav(system, { tl, st, scrollFor }, lenis, reducedMotion);
 
   const layout = () => {
     system.resize();

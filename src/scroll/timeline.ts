@@ -5,7 +5,7 @@ import type { ParticleSystem } from '../particles/ParticleSystem';
 gsap.registerPlugin(ScrollTrigger);
 
 /** Shape order — must match the array passed to ParticleSystem.setShapes(). */
-export const SHAPE = { portrait: 0, globe: 1, map: 2, cdo: 3, ribbons: 4, cap: 5, network: 6, project: 7, wisp: 8, frame: 9 } as const;
+export const SHAPE = { portrait: 0, project: 1, globe: 2, map: 3, cdo: 4, ribbons: 5, network: 6, cap: 7, frame: 8 } as const;
 
 /** How many viewport heights of scrolling one timeline unit takes. */
 const SCREENS_PER_UNIT = 0.7; // half the scrolling per stage (the particles keep their own slow pace)
@@ -13,12 +13,11 @@ const SCREENS_PER_UNIT = 0.7; // half the scrolling per stage (the particles kee
 /**
  * One pinned master ScrollTrigger. The stage (100vh) is pinned while a
  * scrubbed timeline drives `system.state.progress` (the particle morph) and
- * every panel's in/out animation, including the horizontal works strip.
+ * every panel's in/out animation.
  */
 export function buildTimeline(system: ParticleSystem, reduced: boolean) {
   const stage = document.querySelector<HTMLElement>('.stage')!;
   const bar = document.querySelector<HTMLElement>('.scroll-progress-bar')!;
-  const strip = document.querySelector<HTMLElement>('.works-strip')!;
   const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
 
   const dy = reduced ? 0 : 36;
@@ -32,7 +31,7 @@ export function buildTimeline(system: ParticleSystem, reduced: boolean) {
   const hide = (el: HTMLElement, at: number, duration = 0.3) =>
     tl.to(el, { autoAlpha: 0, y: -dy, duration, ease: 'power2.in' }, at);
 
-  // 1. Hero → globe
+  // 1. Hero → projects
   tl.to(system.state, { parallaxWeight: 0, duration: 0.6 }, 0.3);
   // the name disintegrates like the portrait: each letter scatters upward, spins, blurs and fades
   hide($('.hero-title'), 0.3);
@@ -52,79 +51,47 @@ export function buildTimeline(system: ParticleSystem, reduced: boolean) {
     0.25,
   );
   tl.set($('.hero'), { autoAlpha: 0 }, 1.0);
-  morph(SHAPE.globe, 0.6);
+  morph(SHAPE.project, 0.6);
 
-  // 2. Globe
-  show($('.globe'), 1.25);
-  tl.addLabel('globe', 1.8);
-  hide($('.globe'), 2.15);
-
-  // 3. Location: the Philippines…
-  morph(SHAPE.map, 2.3);
-  show($('.location'), 2.95);
-  tl.addLabel('location', 3.4);
-  hide($('.location'), 3.65);
-
-  // …then zoom into Mindanao: every particle flies outward from Cagayan de Oro and a pin drops on it
-  morph(SHAPE.cdo, 3.7, 1.1);
-  show($('.cdo'), 4.45);
-  tl.addLabel('cdo', 4.95);
-  hide($('.cdo'), 5.35);
-
-  // 4. About me (the zoomed map dissolves into the ribbons)
-  morph(SHAPE.ribbons, 5.45);
-  show($('.approach'), 6.05);
-  tl.addLabel('approach', 6.65);
-  hide($('.approach'), 7.3);
-
-  // 5. Education & certifications
-  morph(SHAPE.cap, 7.45);
-  show($('.education'), 8.05);
-  tl.addLabel('education', 8.65);
-  hide($('.education'), 9.25);
-
-  // 6. Skills
-  morph(SHAPE.network, 9.4);
-  show($('.skills'), 10.0);
-  tl.addLabel('skills', 10.6);
-  hide($('.skills'), 11.3);
-
-  // 7. Featured projects: a particle frame stays put while the slides change inside it
-  morph(SHAPE.project, 11.45);
-  show($('.project'), 12.05);
-  tl.addLabel('project', 12.7);
+  // 2. Featured projects: a particle frame stays put while the slides change inside it
+  show($('.project'), 1.25);
+  tl.addLabel('project', 1.9);
   const slides = gsap.utils.toArray<HTMLElement>('.project-inner');
   const SLIDE = 1.2; // timeline units per extra slide
   slides.slice(1).forEach((slide, i) => {
-    const at = 13.1 + i * SLIDE;
+    const at = 2.3 + i * SLIDE;
     hide(slides[i], at, 0.25);
     show(slide, at + 0.25, 0.3);
     tl.addLabel(`project${i + 2}`, at + 0.85);
   });
-  // everything after the slides starts later by the time they take
-  const x = (slides.length - 1) * SLIDE;
-  hide($('.project'), 13.45 + x);
+  const slidesEnd = 2.65 + (slides.length - 1) * SLIDE;
+  hide($('.project'), slidesEnd);
 
-  // 8. Areas of work: horizontal strip moves with scroll
-  morph(SHAPE.wisp, 13.55 + x, 0.8);
-  tl.fromTo($('.works'), { autoAlpha: 0, y: reduced ? 0 : 80 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 13.8 + x);
-  tl.fromTo(
-    strip,
-    { x: () => (reduced ? 0 : window.innerWidth * 0.25) },
-    { x: () => -(strip.scrollWidth - window.innerWidth), duration: 3.0, ease: 'none' },
-    13.8 + x,
-  );
-  tl.addLabel('works', 15.3 + x);
-  hide($('.works'), 16.8 + x, 0.35);
+  /** One stage after the slides: morph in, show its panel, hold, hide. Returns when the next one starts. */
+  const stop = (name: string, shape: number, at: number, t: { morph: number; show: number; label: number; hide: number }) => {
+    const panel = $(`.${name}`);
+    morph(shape, at, t.morph);
+    show(panel, at + t.show);
+    tl.addLabel(name, at + t.label);
+    hide(panel, at + t.hide);
+    return at + t.hide + 0.15;
+  };
+  const QUICK = { morph: 0.8, show: 0.5, label: 0.9, hide: 1.1 }; // the trip from globe to city
+  const READ = { morph: 1, show: 0.6, label: 1.2, hide: 1.85 }; // stages with text to read
 
-  // 9. Outro
-  show($('.more'), 17.1 + x, 0.3);
-  tl.addLabel('more', 17.45 + x);
-  hide($('.more'), 17.7 + x, 0.3);
-  morph(SHAPE.frame, 17.8 + x, 1.1);
-  show($('.contact'), 18.5 + x, 0.4);
-  tl.addLabel('contact', 19.15 + x);
-  tl.to({}, { duration: 0.3 }, 19.15 + x); // hold at the end
+  let at = slidesEnd + 0.15;
+  at = stop('globe', SHAPE.globe, at, QUICK);
+  at = stop('location', SHAPE.map, at, QUICK);
+  at = stop('cdo', SHAPE.cdo, at, QUICK); // every particle flies outward from Cagayan de Oro and a pin drops on it
+  at = stop('approach', SHAPE.ribbons, at, READ);
+  at = stop('skills', SHAPE.network, at, READ);
+  at = stop('education', SHAPE.cap, at, READ);
+
+  // Contact
+  morph(SHAPE.frame, at, 1.1);
+  show($('.contact'), at + 0.7, 0.4);
+  tl.addLabel('contact', at + 1.35);
+  tl.to({}, { duration: 0.3 }, at + 1.35); // hold at the end
 
   tl.addLabel('hero', 0);
 
@@ -141,7 +108,7 @@ export function buildTimeline(system: ParticleSystem, reduced: boolean) {
     },
   });
 
-  /** Scroll position (px) of a timeline label — used by the verification script. */
+  /** Scroll position (px) of a timeline label. */
   const scrollFor = (label: string) => st.start + (st.end - st.start) * (tl.labels[label] / tl.duration());
 
   return { tl, st, scrollFor };

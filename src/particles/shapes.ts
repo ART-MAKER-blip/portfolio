@@ -200,18 +200,6 @@ export function ribbons(count: number, bands = 5, width = 12): Float32Array {
   return out;
 }
 
-/** A faint, diffuse stream that sits behind the works strip. */
-export function wisp(count: number, width = 16): Float32Array {
-  const out = new Float32Array(count * 3);
-  for (let i = 0; i < count; i++) {
-    const x = (Math.random() - 0.5) * width;
-    out[i * 3] = x;
-    out[i * 3 + 1] = Math.sin(x * 0.45) * 0.7 - 0.3 + gauss() * 0.45;
-    out[i * 3 + 2] = -1 + gauss() * 0.9;
-  }
-  return out;
-}
-
 /** Rough rectangular frame (perimeter + loose scatter), sized in world units. */
 export function frame(
   count: number,

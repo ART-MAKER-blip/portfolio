@@ -7,22 +7,24 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#232329" />
-    <title>Art Nathaniel Malong — Front-end Developer &amp; Data Annotation</title>
+    <title>Art Nathaniel Malong — Front-end Developer, Interactive 3D Web</title>
     <meta
       name="description"
-      content="Hi, I'm Art Nathaniel Malong: front-end developer (HTML, CSS, JavaScript), programmer (Python, Java, Go) and 2D &amp; 3D data annotator from Cagayan de Oro, Philippines."
+      content="Art Nathaniel Malong is a front-end developer building interactive 3D web experiences with TypeScript, Three.js and Next.js. Based in Cagayan de Oro, Philippines, and open to remote work."
     />
+    <link rel="canonical" href="https://art-malong-portfolio.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://art-malong-portfolio.vercel.app/" />
+    <meta property="og:title" content="Art Nathaniel Malong — Front-end Developer" />
+    <meta property="og:description" content="Front-end developer building interactive 3D web experiences." />
+    <meta property="og:image" content="https://art-malong-portfolio.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hi, I'm Art Nathaniel Malong, beside a laptop drawn in particles" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="is-loading">
     <canvas id="webgl" aria-hidden="true"></canvas>
-
-    <!-- Shared SVG filter for the wavy card frames (scale driven by scroll velocity) -->
-    <svg class="svg-defs" aria-hidden="true" width="0" height="0">
-      <filter id="wavy" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </svg>
 
     <div class="preloader" aria-live="polite">
       <span class="label">Loading</span>
@@ -31,6 +33,16 @@
 
     <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
 
+    <header class="nav">
+      <a class="nav-home" href="#hero" data-jump="hero">Art Malong</a>
+      <nav aria-label="Main">
+        <a href="#work" data-jump="project">Work</a>
+        <a href="#about" data-jump="approach">About</a>
+        <a href="#contact" data-jump="contact">Contact</a>
+        <a href="https://www.linkedin.com/in/art-malong-360434357/" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </header>
+
     <main>
       <section class="stage" aria-label="Portfolio">
         <!-- 1. Hero -->
@@ -38,25 +50,28 @@
           <div class="hero-intro">
             <p class="hero-hi"><span class="word">Hi,</span> <span class="word">I'm</span></p>
             <h1 class="hero-name" aria-label="Art Nathaniel Malong"><span class="word">Art</span> <span class="word">Nathaniel</span> <span class="word">Malong</span></h1>
+            <p class="hero-title">Front-end developer building interactive 3D web experiences</p>
           </div>
-          <p class="hero-title">Front-end Developer · Data Annotation (2D &amp; 3D) · Digital Artist</p>
           <p class="hero-hint label">Scroll</p>
         </div>
 
-        <!-- 2. Globe -->
+        <!-- 2. Featured projects: slides built from src/sections/data.ts -->
+        <div class="panel project" data-panel="project"></div>
+
+        <!-- 3. Globe -->
         <div class="panel globe" data-panel="globe">
-          <svg class="globe-ring" viewBox="-100 -100 200 200" aria-label="Front-end developer. 2D and 3D data annotation.">
+          <svg class="globe-ring" viewBox="-100 -100 200 200" aria-label="Front-end developer. Interactive 3D web.">
             <defs>
               <path id="ring-path" d="M -82,0 a 82,82 0 1,1 164,0 a 82,82 0 1,1 -164,0" />
             </defs>
             <g class="globe-ring-rot">
               <text><textPath href="#ring-path" startOffset="0%">Front-end developer</textPath></text>
-              <text><textPath href="#ring-path" startOffset="50%">2D &amp; 3D data annotation</textPath></text>
+              <text><textPath href="#ring-path" startOffset="50%">Interactive 3D web</textPath></text>
             </g>
           </svg>
         </div>
 
-        <!-- 3. Location -->
+        <!-- 4. Location -->
         <div class="panel location" data-panel="location">
           <!-- placed beside the particle map from JS (src/sections/location.ts) -->
           <p class="map-label">
@@ -66,7 +81,7 @@
           </p>
         </div>
 
-        <!-- 3b. Zoom: Cagayan de Oro, Mindanao -->
+        <!-- 4b. Zoom: Cagayan de Oro, Mindanao -->
         <div class="panel cdo" data-panel="cdo">
           <!-- placed next to the particle pin from JS -->
           <p class="pin-label">
@@ -75,38 +90,70 @@
           </p>
         </div>
 
-        <!-- 4. About me -->
+        <!-- 5. About me -->
         <div class="panel approach" data-panel="approach">
           <div class="approach-copy">
-            <p class="label">About me</p>
+            <h2 class="label">About me</h2>
             <p class="lead">
-              I build clean front-end experiences and label the data AI learns from, in 2D and 3D.
+              I build interactive web experiences where code, motion and 3D work together.
             </p>
             <p class="muted">
-              I'm an Information Technology student majoring in Digital Arts and a front-end developer working
-              with HTML, CSS and JavaScript. I also program in Python, Java and Go (Golang).
+              I'm a front-end developer and an Information Technology student majoring in Digital Arts. I work
+              with TypeScript, Three.js and Next.js, and I also program in Python, Java and Go.
             </p>
             <p class="muted">
-              I do data annotation on 2D images and 3D point clouds, I'm at home on the command line with Bash,
-              and I'm building my skills in cloud computing. My NC III in Digital Arts gives me an eye for detail
-              in everything I make.
+              My NC III in Digital Arts gives me an eye for detail in everything I make. I also do data
+              annotation on 2D images and 3D point clouds.
             </p>
           </div>
         </div>
 
-        <!-- 5. Education & certifications -->
+        <!-- 6. Skills -->
+        <div class="panel skills" data-panel="skills">
+          <div class="panel-copy">
+            <h2 class="label">Skills</h2>
+            <div class="skills-grid">
+              <div class="entry">
+                <h3 class="entry-title">Front-end development</h3>
+                <p class="muted entry-text">TypeScript, JavaScript, Next.js, HTML and CSS.</p>
+              </div>
+              <div class="entry">
+                <h3 class="entry-title">Interactive 3D</h3>
+                <p class="muted entry-text">Three.js scenes, particles and scroll-driven animation.</p>
+              </div>
+              <div class="entry">
+                <h3 class="entry-title">Apps &amp; back end</h3>
+                <p class="muted entry-text">Node.js, PostgreSQL, Kotlin, Python, Java and Go.</p>
+              </div>
+              <div class="entry">
+                <h3 class="entry-title">Bash &amp; cloud computing</h3>
+                <p class="muted entry-text">Linux command line, scripting and cloud fundamentals.</p>
+              </div>
+              <div class="entry">
+                <h3 class="entry-title">Data annotation</h3>
+                <p class="muted entry-text">2D images and 3D point clouds, with quality checks.</p>
+              </div>
+              <div class="entry">
+                <h3 class="entry-title">Digital arts</h3>
+                <p class="muted entry-text">Illustration, visual assets and graphic design.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Education & certifications -->
         <div class="panel education" data-panel="education">
           <div class="panel-copy">
-            <p class="label">Education &amp; certifications</p>
+            <h2 class="label">Education &amp; certifications</h2>
             <div class="entry">
-              <p class="entry-title">Bachelor of Science in Information Technology</p>
+              <h3 class="entry-title">Bachelor of Science in Information Technology</h3>
               <p class="muted entry-org">Major in Digital Arts</p>
               <p class="muted entry-text">
                 Coursework in digital design, visual multimedia, IT systems and database management.
               </p>
             </div>
             <div class="entry">
-              <p class="entry-title">National Certificate III (NC III) in Digital Arts</p>
+              <h3 class="entry-title">National Certificate III (NC III) in Digital Arts</h3>
               <p class="muted entry-org">Technical Education and Skills Development Authority (TESDA)</p>
               <p class="muted entry-text">
                 Certified proficiency in digital illustration, graphic asset creation and visual design standards.
@@ -115,54 +162,12 @@
           </div>
         </div>
 
-        <!-- 6. Skills -->
-        <div class="panel skills" data-panel="skills">
-          <div class="panel-copy">
-            <p class="label">Skills</p>
-            <div class="skills-grid">
-              <div class="entry">
-                <p class="entry-title">Front-end development</p>
-                <p class="muted entry-text">HTML, CSS and JavaScript: responsive, accessible interfaces.</p>
-              </div>
-              <div class="entry">
-                <p class="entry-title">Programming</p>
-                <p class="muted entry-text">Python, Java and Go (Golang).</p>
-              </div>
-              <div class="entry">
-                <p class="entry-title">Bash &amp; cloud computing</p>
-                <p class="muted entry-text">Bash scripting and the Linux command line; cloud computing fundamentals.</p>
-              </div>
-              <div class="entry">
-                <p class="entry-title">Data annotation</p>
-                <p class="muted entry-text">2D images and 3D point clouds: boxes, polygons, cuboids and quality checks.</p>
-              </div>
-              <div class="entry">
-                <p class="entry-title">Digital arts</p>
-                <p class="muted entry-text">Digital illustration, visual asset creation, graphic design and editing.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 7. Featured projects: slides built from src/sections/data.ts -->
-        <div class="panel project" data-panel="project"></div>
-
-        <!-- 8. Areas of work -->
-        <div class="panel works" data-panel="works">
-          <p class="label works-label">Areas of work</p>
-          <div class="works-strip"></div>
-        </div>
-
-        <!-- 9a. More -->
-        <div class="panel more" data-panel="more">
-          <p class="more-text">And still learning plenty more.</p>
-        </div>
-
-        <!-- 9b. Contact -->
+        <!-- 8. Contact -->
         <div class="panel contact" data-panel="contact">
           <div class="contact-inner">
-            <p class="label">Get in touch</p>
+            <h2 class="label">Get in touch</h2>
             <a class="contact-email" href="mailto:artmalong123@gmail.com">artmalong123@gmail.com</a>
+            <a class="contact-link" href="https://www.linkedin.com/in/art-malong-360434357/" target="_blank" rel="noopener">LinkedIn ↗</a>
             <p class="muted contact-alt">Based in Cagayan de Oro, Philippines · open to remote work</p>
           </div>
           <footer class="footer">

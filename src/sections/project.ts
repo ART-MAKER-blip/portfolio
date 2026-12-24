@@ -5,7 +5,7 @@ import { featured } from './data';
 /** Build one slide per featured project. The slides are stacked; the timeline shows them in turn. */
 export function buildProjects() {
   const panel = document.querySelector<HTMLElement>('.project')!;
-  panel.innerHTML = featured
+  panel.innerHTML = `<h2 class="sr-only">Featured projects</h2>` + featured
     .map((p, i) => {
       const img = `<img src="${p.image}" alt="${p.alt}" width="1200" height="630" loading="lazy" />`;
       const attrs = p.link && `href="${p.link.href}" target="_blank" rel="noopener"`;
@@ -14,11 +14,11 @@ export function buildProjects() {
         ${attrs ? `<a class="project-media" ${attrs}>${img}</a>` : `<div class="project-media">${img}</div>`}
         <div class="project-copy">
           <p class="label">Featured projects · ${i + 1} / ${featured.length}</p>
-          <p class="project-title">${p.title}</p>
+          <h3 class="project-title">${p.title}</h3>
           <p class="muted project-sub">${p.sub}</p>
           <p class="project-lead">${p.lead}</p>
           <p class="muted project-text">${p.text}</p>
-          ${attrs ? `<a class="project-link" ${attrs}>${p.link!.label} ↗</a>` : ''}
+          ${attrs ? `<a class="project-link" ${attrs}>${p.link!.label} ↗</a>` : '<p class="project-private">Private project</p>'}
         </div>
       </div>`;
     })

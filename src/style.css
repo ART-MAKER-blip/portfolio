@@ -1,8 +1,8 @@
 :root {
   --bg: #232329;
   --fg: #ffffff;
-  --fg-muted: rgba(255, 255, 255, 0.55);
-  --fg-faint: rgba(255, 255, 255, 0.28);
+  --fg-muted: rgba(255, 255, 255, 0.78);
+  --fg-faint: rgba(255, 255, 255, 0.6);
   --pad: clamp(20px, 3.2vw, 48px);
   --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
 }
@@ -32,14 +32,25 @@ a {
   color: inherit;
 }
 
-p {
+p,
+h2,
+h3 {
   margin: 0;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--fg-muted);
 }
@@ -58,13 +69,6 @@ p {
   display: block;
   z-index: 0;
   pointer-events: none;
-}
-
-.svg-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
 }
 
 .preloader {
@@ -100,6 +104,53 @@ p {
   transform: scaleY(0);
 }
 
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px var(--pad) 26px calc(var(--pad) + 8px);
+  background: linear-gradient(var(--bg) 35%, rgba(35, 35, 41, 0));
+  font-size: 16px;
+  font-weight: 400;
+  transition: opacity 0.6s;
+}
+
+.is-loading .nav {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav nav {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 36px);
+}
+
+.nav a {
+  padding: 8px 0;
+  text-decoration: none;
+  color: var(--fg-muted);
+  transition: color 0.3s;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--fg);
+}
+
+.panel:focus {
+  outline: none;
+}
+
+/* Soft backing that keeps particles from showing through the copy */
+.approach-copy,
+.panel-copy {
+  background: rgba(35, 35, 41, 0.86);
+  box-shadow: 0 0 36px 36px rgba(35, 35, 41, 0.86);
+}
+
 /* ---------- Pinned stage + panels ---------- */
 
 main {
@@ -130,12 +181,12 @@ main {
 }
 
 .hero-title {
-  position: absolute;
-  top: var(--pad);
-  margin: 0;
-  font-size: 13px;
+  margin: 1.6em 0 0 0.3em;
+  max-width: 24em;
+  font-size: clamp(16px, 1.35vw, 20px);
   font-weight: 400;
-  letter-spacing: 0.02em;
+  line-height: 1.45;
+  color: var(--fg-muted);
 }
 
 /* "Hi, I'm" + big name on the left of the robot; each letter is a span that drifts like a particle */
@@ -173,11 +224,6 @@ main {
 .hero-intro .char {
   display: inline-block;
   will-change: transform, opacity, filter;
-}
-
-.hero-title {
-  right: var(--pad);
-  color: var(--fg-muted);
 }
 
 .hero-hint {
@@ -276,8 +322,9 @@ main {
 }
 
 .approach-copy .muted {
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 /* Featured project: preview image + copy, a particle frame hugs the image */
@@ -332,7 +379,8 @@ main {
 }
 
 .project-sub {
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: 400;
 }
 
 .project-lead {
@@ -342,13 +390,14 @@ main {
 }
 
 .project-text {
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
-.project-link {
-  margin-top: 8px;
-  font-size: 13px;
+.project-link,
+.contact-link {
+  font-size: 16px;
   letter-spacing: 0.04em;
   text-decoration: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.35);
@@ -357,82 +406,30 @@ main {
   transition: border-color 0.3s;
 }
 
-.project-link:hover,
-.project-link:focus-visible {
-  border-color: #fff;
+.project-link {
+  margin-top: 8px;
 }
 
-/* 5. Works */
-.works {
-  display: flex;
-  align-items: center;
-  padding: 0;
+.contact-link {
+  align-self: center;
 }
 
-.works-label {
-  position: absolute;
-  top: var(--pad);
-  left: calc(var(--pad) + 8px);
-}
-
-.works-strip {
-  display: flex;
-  gap: clamp(24px, 4vw, 72px);
-  padding: 0 var(--pad) 0 max(var(--pad), 12vw);
-  will-change: transform;
-}
-
-.card {
-  flex: 0 0 auto;
-  width: clamp(240px, 30vw, 440px);
-  text-decoration: none;
-}
-
-.card-media {
-  position: relative;
-  aspect-ratio: 4 / 3;
-}
-
-.card-frame {
-  position: absolute;
-  inset: 0;
-  background: var(--card-color, #fff);
-  filter: url(#wavy);
-}
-
-.card-img {
-  position: absolute;
-  inset: 14px;
-  width: calc(100% - 28px);
-  height: calc(100% - 28px);
-  object-fit: cover;
-  display: block;
-}
-
-.card-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-top: 14px;
-  font-size: 13px;
-}
-
-.card-year {
+.project-private {
+  margin-top: 8px;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 400;
   color: var(--fg-muted);
-  font-variant-numeric: tabular-nums;
 }
 
-/* 6a. More */
-.more {
-  display: grid;
-  place-items: center;
-}
-
-.more-text {
-  font-size: clamp(22px, 3.2vw, 44px);
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  text-align: center;
+.project-link:hover,
+.project-link:focus-visible,
+.contact-link:hover,
+.contact-link:focus-visible {
+  border-color: #fff;
 }
 
 /* 6b. Contact */
@@ -464,7 +461,8 @@ main {
 }
 
 .contact-alt {
-  font-size: 13px;
+  font-size: 16px;
+  font-weight: 400;
 }
 
 .contact-alt a {
@@ -479,11 +477,15 @@ main {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--fg-faint);
 }
 
 @media (max-width: 640px) {
+  .nav {
+    padding-left: var(--pad);
+  }
+
   .project {
     align-content: center;
   }
@@ -502,8 +504,7 @@ main {
   }
 
   .project-text {
-    font-size: 13px;
-    line-height: 1.55;
+    line-height: 1.5;
   }
 
   .pin-label {
@@ -527,12 +528,6 @@ main {
     font-size: clamp(44px, 14vw, 72px);
   }
 
-  .hero-title {
-    top: var(--pad);
-    left: calc(var(--pad) + 8px);
-    right: auto;
-  }
-
   .approach {
     align-items: flex-end;
     padding-bottom: calc(var(--pad) * 2);
@@ -542,18 +537,13 @@ main {
     margin-right: 0;
   }
 
-  .card {
-    width: 72vw;
-  }
-
   .footer {
     flex-direction: column;
     gap: 4px;
   }
 }
 
-/* ---------- Longer content stages: Experience, Education, Skills ---------- */
-.experience,
+/* ---------- Longer content stages: Education, Skills ---------- */
 .skills {
   display: flex;
   align-items: center;
@@ -602,39 +592,19 @@ main {
 
 .entry-title {
   font-size: clamp(17px, 1.45vw, 21px);
+  font-weight: 400;
   line-height: 1.35;
 }
 
 .entry-org {
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: 400;
 }
 
 .entry-text {
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.entry-list {
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 14px;
+  font-size: 16px;
+  font-weight: 400;
   line-height: 1.6;
-}
-
-.entry-list li {
-  position: relative;
-  padding-left: 20px;
-}
-
-.entry-list li::before {
-  content: '—';
-  position: absolute;
-  left: 0;
-  color: var(--fg-faint);
 }
 
 .skills-grid {
@@ -643,12 +613,7 @@ main {
   gap: 28px 40px;
 }
 
-.card {
-  color: inherit;
-}
-
 @media (max-width: 640px) {
-  .experience,
   .education,
   .skills {
     align-items: flex-end;
@@ -665,18 +630,41 @@ main {
     font-size: 16px;
   }
 
-  .entry-list,
   .entry-text {
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .entry-list {
-    gap: 5px;
+    line-height: 1.4;
   }
 
   .skills-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-home {
+    display: none;
+  }
+
+  .nav nav {
+    flex: 1;
+    justify-content: space-between;
+  }
+}
+
+/* Short phones: keep the skills list clear of the menu */
+@media (max-width: 640px) and (max-height: 700px) {
+  .skills,
+  .approach,
+  .education {
+    padding-bottom: var(--pad);
+  }
+
+  .skills .panel-copy,
+  .skills-grid {
+    gap: 10px;
+  }
+
+  .skills .entry {
+    gap: 2px;
   }
 }

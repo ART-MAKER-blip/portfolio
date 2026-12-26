@@ -22,7 +22,7 @@ Deploys to Vercel with `npx vercel deploy --prod` (settings in `vercel.json`).
 | Stage | Particle shape | Content |
 |---|---|---|
 | 1. Hero | Interactive floating 3D laptop: code types itself out; your keystrokes press its keys and add code; click for a burst | "Hi, I'm Art Nathaniel Malong"; letters assemble and disintegrate with the scroll |
-| 2. Featured projects | Particle frame around the preview | Seven projects, one slide each (`featured` in `src/sections/data.ts`) |
+| 2. Featured projects | Particle frame around the preview | Five projects, one slide each (`featured` in `src/sections/data.ts`) |
 | 3. Globe | Spinning sphere | "Front-end developer" · "Interactive 3D web" |
 | 4. Location | Outline of the Philippines, extruded | Based in the Philippines |
 | 4b. Zoom | Map zooms into Mindanao, pin on Cagayan de Oro | Cagayan de Oro, Mindanao |

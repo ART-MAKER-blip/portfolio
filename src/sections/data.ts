@@ -31,15 +31,6 @@ export const featured: FeaturedProject[] = [
     link: { href: 'https://github.com/ART-MAKER-blip/doro-inventory', label: 'View the code' },
   },
   {
-    title: 'SLC Analytics',
-    sub: 'Web app · Next.js, TypeScript, PostgreSQL',
-    lead: 'Grade reports turned into timely student support.',
-    text: 'A student learning analytics and deliberation system for PHINMA Education. It imports grade reports, sorts results into green, yellow and red zones, and tracks interventions.',
-    image: `${base}projects/slc-analytics.webp`,
-    alt: 'Sign-in page of the Student Learning Analytics and Deliberation system',
-    link: { href: 'https://phinmaed-slc-analytics.vercel.app', label: 'Visit the live site' },
-  },
-  {
     title: 'Jarvis',
     sub: 'Voice assistant · Node.js, Claude',
     lead: 'Say its name, and your notes answer back.',
@@ -62,13 +53,5 @@ export const featured: FeaturedProject[] = [
     text: 'A class schedule app with a weekly timetable, course materials, tasks, tuition installments, and reminders before every class and due date.',
     image: `${base}projects/my-manager.webp`,
     alt: 'Particle drawing of a tablet with a weekly class timetable and a reminder bell',
-  },
-  {
-    title: 'Piso Weekly',
-    sub: 'Web app · HTML, CSS, JavaScript',
-    lead: 'Weekly budgeting for income that changes every week.',
-    text: 'A budget tracker that splits each payment into needs, savings, school and tax, and holds money back from good weeks to cover slow ones. Data stays in the browser.',
-    image: `${base}projects/piso-weekly.webp`,
-    alt: 'Piso Weekly home screen with sample data: 3,250 pesos left to spend this week',
   },
 ];
